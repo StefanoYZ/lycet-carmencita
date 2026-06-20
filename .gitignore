@@ -17,6 +17,7 @@
 ###< symfony/framework-bundle ###
 
 /tests/tmp_data/
+data.zip
 ###> symfony/phpunit-bridge ###
 .phpunit.result.cache
 /phpunit.xml

@@ -38,6 +38,8 @@ Variables necesarias en Render:
 APP_ENV=prod
 APP_SECRET=una_clave_larga_segura
 CLIENT_TOKEN=token_privado_para_backend
+CERTIFICATE_BASE64=certificado_pem_codificado_en_base64
+LOGO_BASE64=logo_png_codificado_en_base64_opcional
 SOL_USER=RUC_USUARIO_SOL
 SOL_PASS=CLAVE_SOL
 FE_URL=https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService
@@ -53,6 +55,8 @@ TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
 ```
 
 Render normalmente inyecta `PORT`; el entrypoint usa `${PORT:-8000}`.
+El entrypoint reconstruye `data/cert.pem` desde `CERTIFICATE_BASE64` y,
+opcionalmente, `data/logo.png` desde `LOGO_BASE64`.
 
 En el backend desplegado usa:
 

@@ -1,5 +1,19 @@
 #!/usr/bin/env sh
 
+set -eu
+
+mkdir -p /var/www/html/data
+
+if [ -n "${CERTIFICATE_BASE64:-}" ]; then
+    printf '%s' "$CERTIFICATE_BASE64" | base64 -d > /var/www/html/data/cert.pem
+    chmod 600 /var/www/html/data/cert.pem
+fi
+
+if [ -n "${LOGO_BASE64:-}" ]; then
+    printf '%s' "$LOGO_BASE64" | base64 -d > /var/www/html/data/logo.png
+    chmod 644 /var/www/html/data/logo.png
+fi
+
 ARGS="--host 0.0.0.0 --port ${PORT:-8000}"
 
 # symfony bootstrap
