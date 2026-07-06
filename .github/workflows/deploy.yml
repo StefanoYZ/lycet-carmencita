@@ -43,7 +43,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build y push (tags: latest + sha corto para rollback)
+      - name: Build y push (tags latest y sha corto para rollback)
         uses: docker/build-push-action@v6
         with:
           context: .
