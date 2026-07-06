@@ -16,7 +16,10 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository_owner }}/lycet-carmencita
+  # Docker exige el nombre del repositorio en minusculas; github.repository_owner
+  # se resuelve como "StefanoYZ" (con mayusculas), lo que rompe el tag. Se fija
+  # el valor en minusculas para que coincida con deploy/docker-compose.yml.
+  IMAGE_NAME: stefanoyz/lycet-carmencita
 
 jobs:
   build-and-push:
